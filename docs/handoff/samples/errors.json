@@ -1,0 +1,49 @@
+[
+  {
+    "name": "ServiceError",
+    "code": "offline",
+    "shownToLearner": {
+      "reason": "You’re offline",
+      "next": "retry"
+    }
+  },
+  {
+    "name": "ServiceError",
+    "code": "timeout",
+    "shownToLearner": {
+      "reason": "That took too long",
+      "next": "retry"
+    }
+  },
+  {
+    "name": "ServiceError",
+    "code": "signed-out",
+    "shownToLearner": {
+      "reason": "Your demo sign-in expired",
+      "next": "sign-in"
+    }
+  },
+  {
+    "name": "ServiceError",
+    "code": "no-minutes",
+    "shownToLearner": {
+      "reason": "You have no tutoring minutes left",
+      "next": "pricing"
+    }
+  },
+  {
+    "name": "ServiceError",
+    "code": "invalid",
+    "shownToLearner": "Handled by its own message; see service-contracts.md"
+  },
+  {
+    "name": "ServiceError",
+    "code": "storage",
+    "shownToLearner": "Handled by its own message; see service-contracts.md"
+  },
+  {
+    "name": "ServiceError",
+    "code": "conflict",
+    "shownToLearner": "Handled by its own message; see service-contracts.md"
+  }
+]

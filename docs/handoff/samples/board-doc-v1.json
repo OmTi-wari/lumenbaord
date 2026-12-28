@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "sample-board",
+  "revision": 8,
+  "updatedAt": 1798000009000,
+  "objects": [
+    {
+      "id": "note-1",
+      "author": "learner",
+      "x": 0,
+      "y": 0,
+      "revision": 1,
+      "z": 1,
+      "createdAt": 1798000000000,
+      "kind": "annotation",
+      "content": {
+        "text": "Solve 2(x + 3) = 14",
+        "width": 460
+      }
+    },
+    {
+      "id": "line-1",
+      "author": "learner",
+      "x": 0,
+      "y": 104,
+      "revision": 2,
+      "z": 2,
+      "createdAt": 1798000001000,
+      "kind": "math",
+      "content": {
+        "latex": "2x + 3 = 14"
+      }
+    },
+    {
+      "id": "underline-1",
+      "author": "tutor",
+      "x": 28,
+      "y": 140,
+      "revision": 3,
+      "z": 3,
+      "createdAt": 1798000002000,
+      "anchor": {
+        "id": "line-1",
+        "latex": "2x + 3 = 14",
+        "dx": 28,
+        "dy": 36
+      },
+      "kind": "stroke",
+      "content": {
+        "points": [
+          [
+            0,
+            1,
+            0.5
+          ],
+          [
+            26,
+            0,
+            0.5
+          ],
+          [
+            52,
+            1,
+            0.5
+          ]
+        ],
+        "size": 5,
+        "simulatePressure": false,
+        "tone": "amber",
+        "label": "Amber underline under +3"
+      }
+    },
+    {
+      "id": "stroke-1",
+      "author": "learner",
+      "x": 300,
+      "y": 100,
+      "revision": 5,
+      "z": 4,
+      "createdAt": 1798000003000,
+      "kind": "stroke",
+      "content": {
+        "points": [
+          [
+            0,
+            0,
+            0.2
+          ],
+          [
+            12,
+            18,
+            0.6
+          ],
+          [
+            30,
+            40,
+            0.9
+          ]
+        ],
+        "size": 4,
+        "simulatePressure": false
+      }
+    },
+    {
+      "id": "graph-1",
+      "author": "learner",
+      "x": 0,
+      "y": 220,
+      "revision": 6,
+      "z": 5,
+      "createdAt": 1798000004000,
+      "kind": "graph",
+      "content": {
+        "slope": 2,
+        "intercept": 1,
+        "xMin": -3,
+        "xMax": 3,
+        "xLabel": "x",
+        "yLabel": "y"
+      }
+    },
+    {
+      "id": "clip-1",
+      "author": "learner",
+      "x": 400,
+      "y": 220,
+      "revision": 8,
+      "z": 6,
+      "createdAt": 1798000005000,
+      "kind": "clip",
+      "content": {
+        "origin": "source",
+        "label": "Algebra basics.pdf, page 2",
+        "quote": "To open brackets, multiply every term inside by the number in front."
+      }
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "tutorTurns": {
+    "strict": {
+      "cues": [
+        {
+          "kind": "pause",
+          "ms": 700
+        },
+        {
+          "kind": "mark",
+          "mark": {
+            "type": "underline",
+            "tokens": [
+              "+",
+              "3"
+            ]
+          },
+          "ms": 500
+        },
+        {
+          "kind": "say",
+          "text": "What does the 2 multiply inside the brackets?",
+          "ms": 2475
+        },
+        {
+          "kind": "mark",
+          "mark": {
+            "type": "note",
+            "text": "What does the 2 multiply inside the brackets?"
+          },
+          "ms": 500
+        }
+      ]
+    },
+    "copilot": {
+      "cues": [
+        {
+          "kind": "pause",
+          "ms": 700
+        },
+        {
+          "kind": "mark",
+          "mark": {
+            "type": "underline",
+            "tokens": [
+              "+",
+              "3"
+            ]
+          },
+          "ms": 500
+        },
+        {
+          "kind": "say",
+          "text": "What does the 2 multiply inside the brackets?",
+          "ms": 2475
+        },
+        {
+          "kind": "mark",
+          "mark": {
+            "type": "note",
+            "text": "What does the 2 multiply inside the brackets?"
+          },
+          "ms": 500
+        },
+        {
+          "kind": "say",
+          "text": "The 2 is outside the brackets, so it multiplies both parts inside. Fill in the gap.",
+          "ms": 4565
+        },
+        {
+          "kind": "mark",
+          "mark": {
+            "type": "math",
+            "latex": "2x + \\square = 14"
+          },
+          "ms": 500
+        }
+      ]
+    },
+    "worked": {
+      "cues": [
+        {
+          "kind": "pause",
+          "ms": 700
+        },
+        {
+          "kind": "mark",
+          "mark": {
+            "type": "underline",
+            "tokens": [
+              "+",
+              "3"
+            ]
+          },
+          "ms": 500
+        },
+        {
+          "kind": "say",
+          "text": "What does the 2 multiply inside the brackets?",
+          "ms": 2475
+        },
+        {
+          "kind": "mark",
+          "mark": {
+            "type": "note",
+            "text": "What does the 2 multiply inside the brackets?"
+          },
+          "ms": 500
+        },
+        {
+          "kind": "say",
+          "text": "Multiply both parts in the brackets by 2.",
+          "ms": 2255
+        },
+        {
+          "kind": "mark",
+          "mark": {
+            "type": "math",
+            "latex": "2x + 6 = 14"
+          },
+          "ms": 500
+        },
+        {
+          "kind": "say",
+          "text": "Take 6 away from both sides.",
+          "ms": 1600
+        },
+        {
+          "kind": "mark",
+          "mark": {
+            "type": "math",
+            "latex": "2x = 8"
+          },
+          "ms": 500
+        },
+        {
+          "kind": "say",
+          "text": "Divide both sides by 2. That gives x = 4.",
+          "ms": 2255
+        },
+        {
+          "kind": "mark",
+          "mark": {
+            "type": "math",
+            "latex": "x = 4"
+          },
+          "ms": 500
+        }
+      ]
+    }
+  },
+  "stepChecks": {
+    "needsCorrection": {
+      "status": "needs-correction",
+      "message": "The two lines aren’t equal. Look at how the brackets were opened.",
+      "detail": {
+        "before": "2(x + 3) = 14",
+        "yours": "2x + 3 = 14",
+        "evidence": "Try x = 1. The left side was 2(1 + 3) = 8, but yours gives 2 × 1 + 3 = 5.",
+        "rule": "A number in front of brackets multiplies every term inside them.",
+        "ruleMath": "a(b + c) = ab + ac"
+      },
+      "lineId": "partial"
+    },
+    "verified": {
+      "status": "verified",
+      "message": "Both sides were divided by 2.",
+      "detail": {
+        "before": "2(x + 3) = 14",
+        "yours": "x + 3 = 7",
+        "evidence": "2(x + 3) ÷ 2 is x + 3, and 14 ÷ 2 is 7.",
+        "rule": "Dividing both sides by the same number, other than zero, keeps them equal.",
+        "ruleMath": "ab = c \\;\\Rightarrow\\; b = \\frac{c}{a}"
+      },
+      "lineId": "divided"
+    },
+    "unrecognized": {
+      "status": "unverified",
+      "lineId": null,
+      "message": "This demo only knows the steps for 2(x + 3) = 14. Look at that line again, or pick a sample step.",
+      "detail": null
+    },
+    "outOfOrder": {
+      "status": "unverified",
+      "lineId": null,
+      "message": "That line comes later. First check a step that follows 2(x + 3) = 14.",
+      "detail": null
+    }
+  },
+  "lessonRecord": {
+    "help": "strict",
+    "clockMs": 3475,
+    "transcript": [
+      {
+        "id": "t1",
+        "speaker": "learner",
+        "text": "I wrote 2x + 3 = 14",
+        "atMs": 0,
+        "stopped": false
+      },
+      {
+        "id": "t2",
+        "speaker": "tutor",
+        "text": "What does the 2 multiply inside the brackets?",
+        "atMs": 1000,
+        "stopped": true
+      }
+    ],
+    "checks": [
+      {
+        "objectId": "line-1",
+        "latex": "2x + 3 = 14",
+        "result": {
+          "status": "needs-correction",
+          "lineId": "partial",
+          "message": "The two lines aren’t equal. Look at how the brackets were opened.",
+          "detail": {
+            "before": "2(x + 3) = 14",
+            "yours": "2x + 3 = 14",
+            "evidence": "Try x = 1. The left side was 2(1 + 3) = 8, but yours gives 2 × 1 + 3 = 5.",
+            "rule": "A number in front of brackets multiplies every term inside them.",
+            "ruleMath": "a(b + c) = ab + ac"
+          }
+        }
+      }
+    ]
+  },
+  "reviewRecord": {
+    "answer": "x = 5",
+    "guided": true,
+    "hint": null,
+    "result": {
+      "status": "verified",
+      "lineId": "brackets-practice",
+      "message": "Your answer fits the equation.",
+      "detail": {
+        "before": "3(x + 2) = 21",
+        "yours": "x = 5",
+        "evidence": "Put 5 back in: 3(5 + 2) = 21.",
+        "rule": "A solution makes the first equation true.",
+        "ruleMath": "3(x + 2) = 21"
+      }
+    }
+  }
+}

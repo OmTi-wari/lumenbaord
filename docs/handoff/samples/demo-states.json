@@ -1,0 +1,208 @@
+{
+  "guest": {
+    "label": "Guest",
+    "connection": "online",
+    "storage": "ok",
+    "session": {
+      "kind": "guest"
+    },
+    "usage": {
+      "minutesRemaining": null,
+      "isLow": false
+    },
+    "boards": [],
+    "courses": [],
+    "checks": [],
+    "reviews": []
+  },
+  "new": {
+    "label": "New learner",
+    "connection": "online",
+    "storage": "ok",
+    "session": {
+      "kind": "learner",
+      "id": "demo-new",
+      "displayName": "Priya"
+    },
+    "usage": {
+      "minutesRemaining": null,
+      "isLow": false
+    },
+    "boards": [],
+    "courses": [],
+    "checks": [],
+    "reviews": []
+  },
+  "returning": {
+    "label": "Returning learner",
+    "connection": "online",
+    "storage": "ok",
+    "session": {
+      "kind": "learner",
+      "id": "demo-returning",
+      "displayName": "Marcus"
+    },
+    "usage": {
+      "minutesRemaining": null,
+      "isLow": false
+    },
+    "boards": [
+      {
+        "id": "demo-linear-equation",
+        "kind": "question",
+        "question": "Solve 2x + 1 = 7. What does each step do?",
+        "mode": "learn",
+        "sources": [
+          {
+            "id": "demo-balancing",
+            "name": "Balancing equations.pdf",
+            "sizeBytes": 48200,
+            "excerpt": "Doing the same thing to both sides of an equation keeps it true."
+          }
+        ],
+        "createdAt": "2026-12-26T18:30:00.000Z"
+      },
+      {
+        "id": "demo-sample-size",
+        "kind": "question",
+        "question": "Why does a larger sample make a survey’s margin of error smaller?",
+        "mode": "learn",
+        "sources": [],
+        "createdAt": "2026-12-20T18:30:00.000Z"
+      }
+    ],
+    "courses": [
+      {
+        "id": "demo-algebra",
+        "title": "Algebra refresher",
+        "boardIds": [
+          "demo-linear-equation"
+        ]
+      },
+      {
+        "id": "demo-statistics",
+        "title": "Everyday statistics",
+        "boardIds": [
+          "demo-sample-size"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "demo-check",
+        "boardId": "demo-sample-size",
+        "prompt": "What happens to the margin of error when the sample is four times larger?",
+        "status": "open"
+      }
+    ],
+    "reviews": [
+      {
+        "id": "brackets-practice",
+        "boardId": "demo-linear-equation",
+        "prompt": "Solve 3(x + 2) = 21.",
+        "dueAt": "2026-12-28T09:00:00.000Z"
+      }
+    ]
+  },
+  "expired": {
+    "label": "Expired sign-in",
+    "connection": "online",
+    "storage": "ok",
+    "session": {
+      "kind": "expired",
+      "displayName": "Marcus"
+    },
+    "usage": {
+      "minutesRemaining": null,
+      "isLow": false
+    },
+    "boards": [],
+    "courses": [],
+    "checks": [],
+    "reviews": []
+  },
+  "offline": {
+    "label": "Offline",
+    "connection": "offline",
+    "storage": "ok",
+    "session": {
+      "kind": "guest"
+    },
+    "usage": {
+      "minutesRemaining": null,
+      "isLow": false
+    },
+    "boards": [],
+    "courses": [],
+    "checks": [],
+    "reviews": []
+  },
+  "timeout": {
+    "label": "Timeout",
+    "connection": "timeout",
+    "storage": "ok",
+    "session": {
+      "kind": "guest"
+    },
+    "usage": {
+      "minutesRemaining": null,
+      "isLow": false
+    },
+    "boards": [],
+    "courses": [],
+    "checks": [],
+    "reviews": []
+  },
+  "low-minutes": {
+    "label": "Low minutes",
+    "connection": "online",
+    "storage": "ok",
+    "session": {
+      "kind": "learner",
+      "id": "demo-low",
+      "displayName": "Elena"
+    },
+    "usage": {
+      "minutesRemaining": 3,
+      "isLow": true
+    },
+    "boards": [],
+    "courses": [],
+    "checks": [],
+    "reviews": []
+  },
+  "no-minutes": {
+    "label": "No minutes",
+    "connection": "online",
+    "storage": "ok",
+    "session": {
+      "kind": "learner",
+      "id": "demo-none",
+      "displayName": "Elena"
+    },
+    "usage": {
+      "minutesRemaining": 0,
+      "isLow": true
+    },
+    "boards": [],
+    "courses": [],
+    "checks": [],
+    "reviews": []
+  },
+  "save-failure": {
+    "label": "Save failure",
+    "connection": "online",
+    "storage": "full",
+    "session": {
+      "kind": "guest"
+    },
+    "usage": {
+      "minutesRemaining": null,
+      "isLow": false
+    },
+    "boards": [],
+    "courses": [],
+    "checks": [],
+    "reviews": []
+  }
+}
