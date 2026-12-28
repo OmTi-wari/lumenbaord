@@ -9,6 +9,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    env: { VITE_LUMENBOARD_SERVICES: "mock" },
   },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },

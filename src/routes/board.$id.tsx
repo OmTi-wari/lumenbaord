@@ -36,7 +36,7 @@ function BoardPage() {
     return (
       <BoardMessage
         title="This board isn’t here"
-        detail="Demo boards live only in the browser that created them, until the demo is reset."
+        detail="This board is not in the current guest session or account."
       />
     );
   }

@@ -11,15 +11,29 @@ import {
 import { lessonFor } from "./scripted-tutor";
 import { ServiceError, type Board, type DocumentService } from "./types";
 
-const DB_NAME = "lumenboard";
 const DOCS = "docs";
 const VIEWPORTS = "viewports";
 
+let ownerKey = "local";
 let connection: Promise<IDBDatabase> | null = null;
+
+export function setDocumentOwner(next: string) {
+  if (ownerKey === next) return;
+  ownerKey = next;
+  connection = null;
+}
+
+export function documentOwner() {
+  return ownerKey;
+}
+
+function databaseName() {
+  return ownerKey === "local" ? "lumenboard" : `lumenboard:${ownerKey}`;
+}
 
 function openDatabase(): Promise<IDBDatabase> {
   connection ??= new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 1);
+    const request = indexedDB.open(databaseName(), 1);
     request.onupgradeneeded = () => {
       request.result.createObjectStore(DOCS, { keyPath: "id" });
       request.result.createObjectStore(VIEWPORTS, { keyPath: "id" });
@@ -172,3 +186,23 @@ export const localDocuments: DocumentService = {
     });
   },
 };
+
+/** Copies a guest's local boards into the signed-in account and keeps the guest copy until that succeeds. */
+export async function copyDocumentsForOwner(fromKey: string, toKey: string) {
+  if (fromKey === toKey) return;
+  const previous = ownerKey;
+  setDocumentOwner(fromKey);
+  const snapshot = await localDocuments.takeAll();
+  try {
+    setDocumentOwner(toKey);
+    await localDocuments.restoreAll(snapshot);
+    setDocumentOwner(fromKey);
+    await localDocuments.restoreAll(snapshot);
+    setDocumentOwner(toKey);
+  } catch (error) {
+    setDocumentOwner(fromKey);
+    await localDocuments.restoreAll(snapshot).catch(() => undefined);
+    setDocumentOwner(previous);
+    throw error;
+  }
+}

@@ -1,19 +1,19 @@
 # LumenBoard
 
-A whiteboard and scripted tutor for adults learning on their own. This is a working frontend with **no backend**: boards stay in the browser, and the tutor, checks, sign-in and pricing are mocks.
+A whiteboard and scripted tutor for adults learning on their own. B5 adds guest sessions, email-code sign-in against a local test double, and private board lists. Drawing still stays in this browser. The tutor, checks, review and billing stay simulated in development.
 
 ## Run it
 
 ```sh
-bun install
-bun run dev      # http://localhost:8080
-bun run test     # rules and samples
-bun run lint
-bun run build
+npm install
+npm run dev      # http://localhost:8080
+npm test         # rules, samples and B5 account checks
+npm run lint
+npm run build
 npx tsc --noEmit # types
 ```
 
-No environment variables are needed; see `.env.example`.
+See `.env.example` and [B5 notes](docs/b5-accounts.md). Development uses a local SQLite file and a local sign-in mailbox. No real email is sent.
 
 ## Try it in two minutes
 

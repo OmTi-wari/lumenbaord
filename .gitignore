@@ -20,6 +20,9 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Local and staging board stores. Never commit learner data.
+.data/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

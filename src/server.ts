@@ -49,6 +49,19 @@ function isH3SwallowedErrorBody(body: string): boolean {
 // twice and renders garbled.
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/v1")) {
+      const requestId = request.headers.get("x-request-id") ?? crypto.randomUUID();
+      return Response.json(
+        {
+          code: "unavailable",
+          message: "This host has no durable board store configured.",
+          retryable: true,
+          requestId,
+        },
+        { status: 503, headers: { "x-request-id": requestId } },
+      );
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

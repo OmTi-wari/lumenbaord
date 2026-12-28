@@ -125,15 +125,32 @@ export interface Plan {
 }
 
 export type ServiceErrorCode =
-  "offline" | "timeout" | "signed-out" | "no-minutes" | "invalid" | "storage" | "conflict";
+  | "offline"
+  | "timeout"
+  | "signed-out"
+  | "no-minutes"
+  | "invalid"
+  | "storage"
+  | "conflict"
+  | "forbidden"
+  | "not-found"
+  | "unavailable";
 
 export class ServiceError extends Error {
   readonly code: ServiceErrorCode;
+  readonly retryable: boolean;
+  readonly requestId: string | undefined;
 
-  constructor(code: ServiceErrorCode, message: string) {
+  constructor(
+    code: ServiceErrorCode,
+    message: string,
+    extras: { retryable?: boolean; requestId?: string } = {},
+  ) {
     super(message);
     this.name = "ServiceError";
     this.code = code;
+    this.retryable = extras.retryable ?? false;
+    this.requestId = extras.requestId;
   }
 }
 
@@ -141,11 +158,19 @@ export interface IdentityService {
   getSession(): Promise<Session>;
   signInDemo(profile: "new" | "returning"): Promise<Session>;
   signOut(): Promise<void>;
+  requestSignInCode?(email: string): Promise<{ ok: true; delivery: string }>;
+  readLocalSignInCode?(email: string): Promise<string>;
+  verifySignIn?(
+    email: string,
+    code: string,
+  ): Promise<{ session: Session; previousKey: string; nextKey: string }>;
 }
 
 export interface CourseService {
   getSuggestedProblem(): Promise<SuggestedProblem>;
   list(): Promise<Course[]>;
+  create?(title: string): Promise<Course>;
+  rename?(id: string, title: string): Promise<Course>;
 }
 
 export interface BoardService {
@@ -156,6 +181,10 @@ export interface BoardService {
   list(): Promise<Board[]>;
   /** The board a returning learner can pick up again. */
   getResumable(): Promise<Board | null>;
+  rename?(id: string, question: string): Promise<Board>;
+  remove?(id: string): Promise<void>;
+  assignCourse?(id: string, courseId: string | null): Promise<Board>;
+  claim?(id: string): Promise<Board>;
 }
 
 export interface StoredBoard {

@@ -15,5 +15,9 @@ export function problemOf(error: unknown): ServiceProblem {
   if (code === "no-minutes") {
     return { reason: "You have no tutoring minutes left", next: "pricing" };
   }
+  if (code === "forbidden" || code === "not-found") {
+    return { reason: "This isn’t available on this account", next: "retry" };
+  }
+  if (code === "unavailable") return { reason: "This service isn’t available yet", next: "retry" };
   return { reason: "Something went wrong", next: "retry" };
 }
